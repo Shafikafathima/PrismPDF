@@ -334,6 +334,11 @@ class PrismHandler(BaseHTTPRequestHandler):
             self._handle_api_error(exc)
 
 
+# Vercel also recognizes this root module as a Python function entry point.
+# Keep the standard local server API while exposing its handler explicitly.
+handler = PrismHandler
+
+
 def run_server(host: str = "127.0.0.1", port: int = 8000) -> None:
     server = ThreadingHTTPServer((host, port), PrismHandler)
     print(f"PrismPDF server running at http://{host}:{port}")
